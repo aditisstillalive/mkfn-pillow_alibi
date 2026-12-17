@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "You clutched me till 8:41 and missed the 9:00 interview. I was the hostage, not the accomplice.";
+  "You held me in a headlock till 8:41 and missed the 9:00 interview. I'm the hostage, not the accomplice.";
 
 const chars = [...LINE].length;
 if (chars > 160 || LINE.includes("\n")) throw new Error(`bad line: ${chars} chars`);
