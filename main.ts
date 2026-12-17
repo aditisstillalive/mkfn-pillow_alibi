@@ -1,0 +1,17 @@
+// The Pillow's Alibi — entry program.
+// Writes one line, spoken by the pillow, to /output/entry.txt after checking the gate
+// (1–160 characters, a single line).
+
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const LINE =
+  "You clutched me till 8:41 and missed the 9:00 interview. I was the hostage, not the accomplice.";
+
+const chars = [...LINE].length;
+if (chars > 160 || LINE.includes("\n")) throw new Error(`bad line: ${chars} chars`);
+
+const outDir = process.env.OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+console.log(`${chars} chars, ${Buffer.byteLength(LINE)} bytes\n${LINE}`);
